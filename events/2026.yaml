@@ -1,0 +1,462 @@
+# AI-company decision log, 2026. Schema and editorial rules: events/README.md
+# Draft compiled 2026-12-21 from public sources. Every entry links at least one source.
+
+- id: 2026-01-anthropic-third-party-harness-block
+  date: 2026-01-09
+  org: anthropic
+  type: access_restriction
+  models: []
+  surface: [subscription]
+  severity: 2
+  confidence: reported
+  title: "Server-side checks began blocking third-party tools from using Claude subscription logins"
+  summary: >
+    Third-party coding tools (e.g. OpenCode) that used Claude Pro/Max OAuth tokens started failing.
+    An Anthropic engineer said the company had added protections against clients that spoof Claude
+    Code.
+  sources:
+    - url: https://venturebeat.com/technology/anthropic-cracks-down-on-unauthorized-claude-usage-by-third-party-harnesses
+      publisher: VentureBeat
+      date: 2026-01-10
+
+- id: 2026-01-openai-gpt-5.2-writing-regression
+  date: 2026-01-28
+  org: openai
+  type: quality_regression
+  models: [openai/gpt-5.2]
+  surface: [consumer_app, api]
+  severity: 1
+  confidence: confirmed
+  title: "OpenAI's CEO acknowledged GPT-5.2's writing quality fell short"
+  summary: >
+    After complaints that GPT-5.2's prose was hard to read compared with GPT-4.5, Sam Altman said
+    at a developer town hall that OpenAI had "screwed that up" by prioritising technical
+    capability.
+  sources:
+    - url: https://www.techradar.com/ai-platforms-assistants/sam-altman-admits-openai-screwed-up-the-writing-quality-on-chatgpt-5-2-and-promises-future-versions-wont-neglect-it
+      publisher: TechRadar
+      date: 2026-01-29
+    - url: https://www.searchenginejournal.com/sam-altman-says-openai-screwed-up-gpt-5-2-writing-quality/556321/
+      publisher: Search Engine Journal
+      date: 2026-01-29
+
+- id: 2026-02-anthropic-third-party-oauth-terms
+  date: 2026-02-19
+  org: anthropic
+  type: policy_change
+  models: []
+  surface: [subscription]
+  severity: 1
+  confidence: confirmed
+  title: "Documentation updated: subscription OAuth tokens may not be used in third-party tools"
+  summary: >
+    Anthropic clarified in its documentation that using consumer-plan OAuth tokens with third-party
+    tools violates its terms. API keys remain the supported route.
+  sources:
+    - url: https://www.theregister.com/2026/02/20/anthropic_clarifies_ban_third_party_claude_access
+      publisher: The Register
+      date: 2026-02-20
+
+- id: 2026-02-openai-pentagon-agreement-boycott
+  date: 2026-02-27
+  org: openai
+  type: corporate_controversy
+  models: []
+  surface: [consumer_app, subscription]
+  severity: 3
+  confidence: confirmed
+  title: "OpenAI's agreement with the US Department of Defense triggered a 'QuitGPT' boycott"
+  summary: >
+    After Anthropic declined the Pentagon's terms, OpenAI signed its own agreement. Sensor Tower
+    reported a more than 295% rise in ChatGPT uninstalls the next day, and a boycott campaign
+    claimed millions of participants. OpenAI's CEO later called the rollout "opportunistic and
+    sloppy" and said protections would be added.
+  sources:
+    - url: https://www.euronews.com/2026/03/02/cancel-chatgpt-ai-boycott-surges-after-openai-pentagon-military-deal
+      publisher: Euronews
+      date: 2026-03-02
+    - url: https://www.ktvu.com/news/boycott-movement-against-chatgpt-grows-amid-openais-pentagon-deal
+      publisher: KTVU
+      date: 2026-03-03
+
+- id: 2026-04-anthropic-openclaw-subscription-cutoff
+  date: 2026-04-04
+  org: anthropic
+  type: access_restriction
+  models: []
+  surface: [subscription]
+  severity: 2
+  confidence: confirmed
+  title: "Claude subscriptions cut off from third-party agent tools such as OpenClaw"
+  summary: >
+    Subscription access for third-party agentic tools ended at 12:00 PT. Anthropic offered a
+    one-time credit equal to the monthly plan price, plus "extra usage" billed at API rates.
+  sources:
+    - url: https://www.infoworld.com/article/4154435/anthropic-cuts-openclaw-access-from-claude-subscriptions-offers-credits-to-ease-transition.html
+      publisher: InfoWorld
+      date: 2026-04-04
+    - url: https://venturebeat.com/technology/anthropic-cuts-off-the-ability-to-use-claude-subscriptions-with-openclaw-and
+      publisher: VentureBeat
+      date: 2026-04-04
+
+- id: 2026-04-meta-muse-spark-closed-weights
+  date: 2026-04-08
+  org: meta
+  type: policy_change
+  models: [meta/muse-spark]
+  surface: [open_weights]
+  severity: 2
+  confidence: confirmed
+  title: "Meta launched Muse Spark without open weights, breaking with its Llama approach"
+  summary: >
+    Meta Superintelligence Labs' first model shipped as proprietary. Meta said it hoped to open
+    future versions.
+  sources:
+    - url: https://thenextweb.com/news/meta-muse-spark-msl-first-model
+      publisher: The Next Web
+      date: 2026-04-08
+    - url: https://www.deeplearning.ai/the-batch/with-muse-spark-meta-pivots-away-from-its-open-weights-llama-strategy
+      publisher: DeepLearning.AI – The Batch
+      date: 2026-04-15
+
+- id: 2026-04-qwen-code-free-tier-ended
+  date: 2026-04-15
+  org: qwen
+  type: rate_limit_cut
+  models: []
+  surface: [subscription]
+  severity: 2
+  confidence: confirmed
+  title: "Alibaba ended the Qwen Code free tier"
+  summary: >
+    The free OAuth tier of the Qwen Code CLI, first reduced from 1,000 to 100 requests a day, closed
+    on April 15, 2026. Users need a paid plan, a third-party provider or a self-hosted model.
+  sources:
+    - url: https://decrypt.co/364501/alibaba-shuts-down-free-tier-qwen-code
+      publisher: Decrypt
+      date: 2026-04-14
+    - url: https://github.com/QwenLM/qwen-code/issues/3203
+      publisher: QwenLM / GitHub
+      date: 2026-04-15
+
+- id: 2026-04-anthropic-claude-code-quality-changes
+  date: 2026-04-23
+  started: 2026-03-04
+  ended: 2026-04-20
+  org: anthropic
+  type: quality_regression
+  models: [anthropic/claude-sonnet-4.6, anthropic/claude-opus-4.6, anthropic/claude-opus-4.7]
+  surface: [subscription]
+  severity: 2
+  confidence: confirmed
+  title: "Three product changes degraded Claude Code quality (postmortem)"
+  summary: >
+    A lower default reasoning effort (March 4 to April 7), a caching bug that dropped prior
+    reasoning (March 26 to April 10) and a verbosity system prompt (April 16 to April 20) degraded
+    Claude Code, the Agent SDK and Cowork. The API was not affected, and usage limits were reset.
+  sources:
+    - url: https://www.anthropic.com/engineering/april-23-postmortem
+      publisher: Anthropic
+      date: 2026-04-23
+
+- id: 2026-05-xai-model-retirement-redirect
+  date: 2026-05-15
+  org: xai
+  type: deprecation
+  models: [xai/grok-4.1-fast, xai/grok-4-fast]
+  surface: [api]
+  severity: 2
+  confidence: confirmed
+  title: "xAI retired older Grok API models and redirected their calls to Grok 4.3"
+  summary: >
+    Requests to retired model names (e.g. Grok 4.1 Fast, Grok 4 Fast, Grok 4) were redirected to
+    grok-4.3 and billed at its rates, not rejected. Developers reported short notice.
+  sources:
+    - url: https://docs.x.ai/developers/migration/may-15-retirement
+      publisher: xAI
+      date: 2026-05-06
+    - url: https://dev.to/modeldeprecation/your-llm-provider-will-deprecate-your-model-xai-just-gave-9-days-notice-1mnn
+      publisher: DEV Community
+      date: 2026-05-07
+
+- id: 2026-05-deepseek-v4-pro-discount-permanent
+  date: 2026-05-22
+  org: deepseek
+  type: price_decrease
+  models: [deepseek/deepseek-v4-pro]
+  surface: [api]
+  severity: 1
+  confidence: confirmed
+  title: "DeepSeek made its 75% V4-Pro discount permanent (later reversed)"
+  summary: >
+    The promotional V4-Pro pricing, due to end on May 31, was declared permanent. DeepSeek reversed
+    course in July and August (see the peak-hour and V4 price-increase events).
+  sources:
+    - url: https://www.caixinglobal.com/2026-05-25/deepseek-cuts-flagship-ai-model-prices-by-75-as-funding-round-looms-102447441.html
+      publisher: Caixin Global
+      date: 2026-05-25
+    - url: https://engadget.com/2180062/deepseek-permanently-reduces-the-price-of-its-flagship-v4-model-by-75-percent
+      publisher: Engadget
+      date: 2026-05-22
+
+- id: 2026-07-deepseek-peak-hour-pricing
+  date: 2026-07-01
+  org: deepseek
+  type: price_increase
+  models: [deepseek/deepseek-v4-pro, deepseek/deepseek-v4-flash]
+  surface: [api]
+  severity: 2
+  confidence: reported
+  title: "DeepSeek introduced a peak-hour surcharge on API usage"
+  summary: >
+    DeepSeek moved to peak and off-peak rates, which effectively raised prices during busy hours to
+    ease pressure on its servers.
+  sources:
+    - url: https://www.scmp.com/tech/big-tech/article/3358868/after-triggering-price-war-deepseek-reverses-course-surcharge-peak-hour-api-use
+      publisher: South China Morning Post
+      date: 2026-07-01
+    - url: https://thenextweb.com/news/deepseek-peak-hour-api-surcharge-v4-price-war
+      publisher: The Next Web
+      date: 2026-07-01
+
+- id: 2026-07-openai-gpt-5.6-luna-terra-price-cut
+  date: 2026-07-30
+  org: openai
+  type: price_decrease
+  models: [openai/gpt-5.6-luna, openai/gpt-5.6-terra]
+  surface: [api]
+  severity: 2
+  confidence: confirmed
+  title: "GPT-5.6 Luna price cut by 80%, Terra by 20%"
+  summary: >
+    Luna fell from $1/$6 to $0.20/$1.20 and Terra from $2.50/$15 to $2/$12 per million input/output
+    tokens, three weeks after launch. Sol's price did not change.
+  sources:
+    - url: https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6
+      publisher: OpenAI
+      date: 2026-07-30
+    - url: https://axios.com/2026/07/30/openai-cuts-prices-gpt-terra-luna5
+      publisher: Axios
+      date: 2026-07-30
+
+- id: 2026-08-anthropic-sonnet-5-price-kept
+  date: 2026-08-10
+  org: anthropic
+  type: price_decrease
+  models: [anthropic/claude-sonnet-5]
+  surface: [api]
+  severity: 2
+  confidence: confirmed
+  title: "Claude Sonnet 5 introductory price ($2/$10) made permanent; planned increase cancelled"
+  summary: >
+    The scheduled September 1 move to $3/$15 per million tokens was cancelled. The introductory
+    price had offset a new tokenizer that produces up to 1.35× more tokens.
+  sources:
+    - url: https://claude.com/changelog/claude-sonnet-5-standard-pricing
+      publisher: Anthropic
+      date: 2026-08-10
+
+- id: 2026-08-meta-muse-glimmer-open-weights
+  date: 2026-08-10
+  org: meta
+  type: open_weight_release
+  models: [meta/muse-glimmer-30b]
+  surface: [open_weights]
+  severity: 2
+  confidence: confirmed
+  title: "Meta released Muse Glimmer 30B weights under Apache 2.0"
+  summary: >
+    Meta partly returned to open weights by publishing a 30B model. It said Muse Spark 1.2 weights
+    would follow, while its frontier model stays closed.
+  sources:
+    - url: https://aibusiness.com/agentic-ai/meta-reverses-course-with-open-weight-muse-glimmer
+      publisher: AI Business
+      date: 2026-08-10
+    - url: https://www.constellationr.com/insights/news/meta-releases-open-weight-muse-glimmer-model-open-muse-spark-12-tap
+      publisher: Constellation Research
+      date: 2026-08-10
+
+- id: 2026-08-anthropic-claude-output-watermark
+  date: 2026-08-11
+  org: anthropic
+  type: policy_change
+  models: []
+  surface: [api, subscription, consumer_app]
+  severity: 1
+  confidence: confirmed
+  title: "Anthropic began watermarking Claude's text output worldwide (EU AI Act Article 50)"
+  summary: >
+    Anthropic signed the Article 50(2) code of practice. Text output from supported models carries
+    an imperceptible watermark, and generated files carry C2PA metadata. Some users reported
+    cancelling over the change.
+  sources:
+    - url: https://techcrunch.com/2026/08/11/anthropic-says-it-will-watermark-text-generated-by-its-ai-models/
+      publisher: TechCrunch
+      date: 2026-08-11
+    - url: https://www.theregister.com/ai-and-ml/2026/08/11/anthropic-pledges-to-embed-watermarks-to-help-discern-ai-slop-in-sop-to-eu/5285792
+      publisher: The Register
+      date: 2026-08-11
+
+- id: 2026-08-deepseek-v4-price-increase
+  date: 2026-08-16
+  org: deepseek
+  type: price_increase
+  models: [deepseek/deepseek-v4-pro, deepseek/deepseek-v4-flash]
+  surface: [api]
+  severity: 3
+  confidence: confirmed
+  title: "DeepSeek raised V4 API prices by roughly 1.6× to over 11×"
+  summary: >
+    With V4-Pro-0813, V4-Flash and V4-Pro rates rose by about 57% to more than 1,100%, depending on
+    model, token type and time of day. V4-Pro peak output went from $0.87 to $3.96 per million
+    tokens. The change took effect at 16:00 UTC on August 16.
+  sources:
+    - url: https://fortune.com/2026/08/13/deepseek-increases-prices-for-ai-services-by-multiple-times/
+      publisher: Fortune
+      date: 2026-08-13
+    - url: https://www.caixinglobal.com/2026-08-14/deepseek-launches-v4-pro-and-raises-api-prices-by-as-much-as-1100-102473919.html
+      publisher: Caixin Global
+      date: 2026-08-14
+
+- id: 2026-09-openai-outage
+  date: 2026-09-03
+  org: openai
+  type: outage
+  models: []
+  surface: [consumer_app, api]
+  severity: 2
+  confidence: confirmed
+  title: "ChatGPT and Codex unavailable for some users (routing error)"
+  summary: >
+    A routing error starting around 07:43 PT made ChatGPT and Codex unavailable for some users. It
+    overlapped with outages at Anthropic and xAI the same morning.
+  sources:
+    - url: https://decrypt.co/377337/chatgpt-claude-grok-outages-work-without-ai
+      publisher: Decrypt
+      date: 2026-09-03
+    - url: https://www.eweek.com/news/chatgpt-claude-grok-gemini-outages/
+      publisher: eWeek
+      date: 2026-09-03
+
+- id: 2026-09-anthropic-outage
+  date: 2026-09-03
+  org: anthropic
+  type: outage
+  models: []
+  surface: [api, subscription, consumer_app]
+  severity: 2
+  confidence: confirmed
+  title: "Partial outage across Claude.ai, Claude Code, Cowork and the API"
+  summary: >
+    Anthropic attributed a partial outage across all Claude surfaces to an infrastructure issue. It
+    overlapped with the OpenAI and xAI outages the same morning.
+  sources:
+    - url: https://decrypt.co/377337/chatgpt-claude-grok-outages-work-without-ai
+      publisher: Decrypt
+      date: 2026-09-03
+    - url: https://androidauthority.com/chatgpt-claude-outage-3707104
+      publisher: Android Authority
+      date: 2026-09-03
+
+- id: 2026-09-xai-grok-outage
+  date: 2026-09-03
+  org: xai
+  type: outage
+  models: []
+  surface: [consumer_app, api]
+  severity: 2
+  confidence: confirmed
+  title: "Grok down for about 3.5 hours after a data-centre failure"
+  summary: >
+    Grok was unavailable from 06:30 PT for about three and a half hours. The company blamed a
+    failure at its Memphis computing centre and apologised to affected compute partners.
+  sources:
+    - url: https://engadget.com/2250789/spacexai-apologizes-for-outage-that-affected-grok-and-other-compute-partners/
+      publisher: Engadget
+      date: 2026-09-04
+
+- id: 2026-09-anthropic-claude-code-weekly-limits-reduced
+  date: 2026-09-14
+  announced: 2026-08-29
+  org: anthropic
+  type: rate_limit_cut
+  models: []
+  surface: [subscription]
+  severity: 2
+  confidence: confirmed
+  title: "Claude Code weekly limits set 25% above baseline: a 17% cut from the boosted level"
+  summary: >
+    A temporary +50% promotion ended and standard weekly limits were permanently raised by 25%.
+    Users working at the boosted level therefore got about 17% less. Anthropic first announced the
+    change as an increase and later posted a clarification.
+  sources:
+    - url: https://www.bleepingcomputer.com/news/artificial-intelligence/anthropic-is-cutting-claude-codes-current-weekly-limits-by-17-percent/
+      publisher: BleepingComputer
+      date: 2026-08-29
+    - url: https://www.notebookcheck.net/Anthropic-announces-a-25-increase-to-Claude-Code-limits-but-there-s-a-17-catch.1382735.0.html
+      publisher: Notebookcheck
+      date: 2026-08-30
+
+- id: 2026-12-google-gemini-4-carbon-argon-price-doubling
+  date: 2026-12-01
+  org: google
+  type: price_increase
+  models: [google/gemini-4-carbon, google/gemini-4-argon]
+  surface: [api]
+  severity: 3
+  confidence: reported
+  title: "Gemini 4 Carbon and Argon introductory prices ended; rates doubled to $4/$20"
+  summary: >
+    Introductory pricing of $2/$10 per million input/output tokens ended on November 30. The batch,
+    flex, priority and cached-input rates doubled as well. Gemini 4 Neon and Hydrogen were
+    unchanged.
+  sources:
+    - url: https://www.techtimes.com/articles/331799/20261130/google-gemini-api-price-increase-tuesday-puts-gemini-4-argon-carbons-4-20-neon-costs-25-less.htm
+      publisher: Tech Times
+      date: 2026-11-30
+    - url: https://tecadmin.net/tips/gemini-4-carbon-price-doubles-december-2026/
+      publisher: TecAdmin
+      date: 2026-11-25
+
+- id: 2026-12-google-gemini-4-argon-deprecated
+  date: 2026-12-15
+  announced: 2026-12-01
+  org: google
+  type: deprecation
+  models: [google/gemini-4-argon]
+  surface: [api]
+  severity: 2
+  confidence: reported
+  title: "Gemini 4 Argon deprecated about two months after release; calls routed to Carbon"
+  summary: >
+    Argon was removed from the AI Studio model picker, and API requests naming it are served by
+    Gemini 4 Carbon at Carbon's rates. Carbon may use more reasoning tokens on complex tasks.
+  sources:
+    - url: https://fourweekmba.com/ai-google-retires-gemini-4-argon-63-days-after-its-release/
+      publisher: FourWeekMBA
+      date: 2026-12-02
+    - url: https://qcode.cc/en/gemini-4-argon-deprecation-december-15
+      publisher: QCode
+      date: 2026-12-14
+
+- id: 2026-12-openai-gpt-5.6-chatgpt-retirement
+  date: 2026-12-23
+  announced: 2026-11-23
+  org: openai
+  type: deprecation
+  models: [openai/gpt-5.6-sol, openai/gpt-5.6-terra]
+  surface: [consumer_app, subscription]
+  severity: 2
+  confidence: confirmed
+  title: "GPT-5.6 Sol and Terra scheduled for retirement from ChatGPT and Codex"
+  summary: >
+    GPT-5.6 Sol leaves ChatGPT's Chat tab, and Sol and Terra leave ChatGPT Work and Codex, replaced
+    by GPT-6.2 Sol. Users have objected that the replacement is worse for their use. API
+    availability follows a separate track. (Scheduled: not yet in effect at the time of writing.)
+  sources:
+    - url: https://www.androidheadlines.com/2026/11/openai-rolls-out-gpt-6-2-sol-retires-gpt-5-6.html
+      publisher: Android Headlines
+      date: 2026-11-23
+    - url: https://community.openai.com/t/deprecation-notice-upcoming-model-shutdowns-in-2026/1379553/16
+      publisher: OpenAI Developer Community
+      date: 2026-11-23

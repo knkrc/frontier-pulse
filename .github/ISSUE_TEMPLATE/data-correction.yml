@@ -1,0 +1,23 @@
+name: Data correction
+description: A wrong number, a bad model-name merge, or a model that's missing
+title: "[data] "
+labels: [data]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Page or model
+      placeholder: e.g. /models/openai/gpt-6.3-astra/
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong, and what it should be
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Where the right value comes from.

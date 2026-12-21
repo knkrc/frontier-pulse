@@ -1,0 +1,80 @@
+# Weekly: download fresh public data, rebuild every table, retrain and backtest the models,
+# commit the new exports and reports, then redeploy the site. Costs nothing on a public repo.
+name: Weekly refresh
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      - run: uv sync --locked
+
+      - name: Fetch, build, check, study events, train
+        env:
+          # optional: without it, usage data is skipped and the app says so
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        # --strict stops here if a data-quality check fails, so bad data never reaches the site
+        run: uv run python -m pipeline all --strict
+
+      - name: Tests on the new data
+        run: uv run pytest -q
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Web tests on the new data
+        working-directory: web
+        run: |
+          npm ci
+          npm test
+
+      - name: Commit exports, snapshots and reports
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/exports data/snapshots docs/DATA_QUALITY.md docs/EVENTS.md docs/MODEL_CARD.md
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing changed."
+          else
+            git commit -m "data: weekly refresh $(date -u +%F)"
+            git pull --rebase
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # A push made with GITHUB_TOKEN doesn't start other workflows, so deploy from here.
+  deploy:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.refresh.outputs.sha }}

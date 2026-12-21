@@ -1,0 +1,33 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# raw downloads (re-fetchable)
+data/raw/
+
+# node / web
+node_modules/
+web/dist/
+web/build/
+web/src/lib/data/*.json
+web/.svelte-kit/
+
+# os / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# rebuilt by `python -m pipeline build`
+data/processed/
+
+# lint cache
+.ruff_cache/

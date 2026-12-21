@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier Pulse · Direction B: Telemetry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fffdfc;
+    --grid-minor: #f6e1e0;
+    --grid-major: #ecc4c2;
+    --trace: #17171b;      /* graphite ink */
+    --ink-2: #5d5c66;
+    --ink-3: #716f79;
+    --rule: #ead9d8;
+    --signal: #d42f3c;     /* alarm red */
+    --amber: #9a5c00;
+    --ok: #0b7a62;
+    --s1: #1d5fd1; --s2: #d9480f; --s3: #0b8a6b;
+    --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    --body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    --mono: "DM Mono", ui-monospace, monospace;
+    --ease: cubic-bezier(.25, .8, .25, 1);
+    --grid: linear-gradient(var(--grid-major) 1px, transparent 1px) 0 0 / 40px 40px,
+            linear-gradient(90deg, var(--grid-major) 1px, transparent 1px) 0 0 / 40px 40px,
+            linear-gradient(var(--grid-minor) 1px, transparent 1px) 0 0 / 8px 8px,
+            linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px) 0 0 / 8px 8px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--trace); font: 400 15.5px/1.55 var(--body); }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 2px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  header.top .wrap { display: flex; align-items: center; height: 64px; gap: 26px; border-bottom: 2px solid var(--trace); }
+  .mark { font: 800 26px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; text-decoration: none; color: var(--trace); display: flex; align-items: center; gap: 10px; }
+  .mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 0 rgba(212, 47, 60, .5); animation: beat 1.6s infinite; }
+  @keyframes beat { 0%, 70%, 100% { box-shadow: 0 0 0 0 rgba(212, 47, 60, 0); } 10% { box-shadow: 0 0 0 6px rgba(212, 47, 60, .18); } }
+  nav.main { display: flex; gap: 20px; font: 500 12.5px var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+  nav.main a { color: var(--ink-2); text-decoration: none; }
+  nav.main a[aria-current] { color: var(--trace); text-decoration: underline 2px var(--signal); text-underline-offset: 6px; }
+  .asof { margin-left: auto; font: 400 12px var(--mono); color: var(--ink-3); }
+
+  /* signature: the monitor strip */
+  .monitor { display: grid; grid-template-columns: minmax(0, 1fr) 280px; border-bottom: 2px solid var(--trace); }
+  .strip { position: relative; background: var(--grid); background-color: var(--paper); min-height: 340px; overflow: hidden; border-right: 2px solid var(--trace); }
+  .strip svg { position: absolute; left: 0; right: 0; bottom: 0; top: 38px; width: 100%; height: calc(100% - 38px); }
+  .strip .lead { position: absolute; left: 0; right: 0; top: 0; height: 38px; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid var(--grid-major); font: 500 12px var(--mono); letter-spacing: .05em; color: var(--ink-2); background: var(--paper); padding: 3px 6px; }
+  .strip .lead b { color: var(--signal); font-weight: 500; }
+  .trace { fill: none; stroke: var(--trace); stroke-width: 2; stroke-linejoin: round; }
+  .spike-label { font: 500 11px var(--mono); fill: var(--trace); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+  .spike-label tspan.sub { fill: var(--ink-3); }
+  .cursor { fill: var(--signal); }
+  .vitals { display: grid; grid-template-rows: repeat(4, 1fr); }
+  .vital { padding: 14px 18px; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; justify-content: center; }
+  .vital:last-child { border-bottom: 0; }
+  .vital .k { font: 500 11px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); display: flex; justify-content: space-between; }
+  .vital .v { font: 800 46px/1 var(--display); letter-spacing: .01em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .vital .v small { font: 500 15px var(--mono); color: var(--ink-3); margin-left: 4px; }
+  .vital.alarm .v { color: var(--signal); }
+
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; padding: 34px 0 10px; align-items: end; }
+  h1 { font: 800 58px/.95 var(--display); text-transform: uppercase; letter-spacing: .005em; margin: 0; }
+  .intro p { margin: 0; color: var(--ink-2); max-width: 52ch; }
+
+  section { padding: 34px 0; }
+  .sechead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 2px solid var(--trace); padding-bottom: 8px; margin-bottom: 4px; }
+  .sechead h2 { font: 800 30px/1 var(--display); text-transform: uppercase; margin: 0; letter-spacing: .01em; }
+  .sechead p { margin: 0; font-size: 13px; color: var(--ink-3); text-align: right; max-width: 60ch; }
+
+  /* channels = models */
+  .channels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .ch { display: grid; grid-template-columns: 30px minmax(0, 1fr) 88px; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .ch .n { font: 500 12px var(--mono); color: var(--ink-3); }
+  .ch .who b { display: block; font-weight: 700; font-size: 15.5px; }
+  .ch .who span { font: 400 12px var(--mono); color: var(--ink-3); }
+  .ch .val { text-align: right; font: 800 34px/1 var(--display); font-variant-numeric: tabular-nums; }
+  .ch .val small { display: block; font: 400 11px var(--mono); color: var(--ink-3); margin-top: 2px; }
+  .ch .meter { grid-column: 2 / 4; height: 14px; position: relative; background: linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px) 0 0 / 8px 100%; }
+  .ch .meter i { position: absolute; left: 0; top: 5px; height: 4px; background: var(--trace); width: 0; transition: width 1000ms var(--ease); }
+  .ch .meter u { position: absolute; top: 2px; height: 10px; background: rgba(23, 23, 27, .12); }
+  .ch.pred .meter i { background: repeating-linear-gradient(90deg, var(--trace) 0 6px, transparent 6px 10px); }
+  .tag { font: 500 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 2px 6px; border: 1px solid currentColor; border-radius: 2px; margin-left: 6px; vertical-align: 2px; }
+  .tag.p { color: var(--amber); }
+
+  /* alarms = events */
+  .alarms { list-style: none; margin: 0; padding: 0; }
+  .alarms li { display: grid; grid-template-columns: 110px 120px minmax(0, 1fr) 140px; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .alarms time, .alarms .org { font: 400 12.5px var(--mono); color: var(--ink-2); }
+  .alarms .lv { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+  .alarms .lv::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
+  .alarms li[data-s="3"] .lv { --c: var(--signal); color: var(--signal); }
+  .alarms li[data-s="2"] .lv { --c: var(--amber); color: var(--amber); }
+  .alarms li[data-s="1"] .lv { --c: var(--ink-3); color: var(--ink-2); }
+  .alarms li[data-up] .lv { --c: var(--ok); color: var(--ok); }
+  .alarms .t { font-weight: 500; }
+
+  /* triage = recommender */
+  .triage { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 36px; padding-top: 16px; }
+  .ctl h3 { font: 500 11px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; }
+  .ctl + .ctl { margin-top: 18px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opts button { font: 500 13px var(--body); padding: 6px 10px; border: 1.5px solid var(--trace); background: var(--paper); color: var(--trace); border-radius: 2px; cursor: pointer; transition: background 120ms, color 120ms; }
+  .opts button[aria-pressed="true"] { background: var(--trace); color: var(--paper); }
+  input[type=range] { width: 100%; accent-color: var(--signal); }
+  .rangeval { font: 500 13px var(--mono); }
+  .chk { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-top: 6px; }
+  .chk input { accent-color: var(--signal); width: 16px; height: 16px; }
+  ol.rank { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+  ol.rank li { display: grid; grid-template-columns: 34px minmax(0, 1fr) 70px; gap: 6px 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); align-items: baseline; animation: in 320ms var(--ease) both; }
+  @keyframes in { from { opacity: 0; transform: translateX(-6px); } }
+  ol.rank li::before { counter-increment: r; content: counter(r, decimal-leading-zero); font: 500 12px var(--mono); color: var(--ink-3); }
+  ol.rank .nm { font-weight: 700; }
+  ol.rank .nm small { font: 400 12px var(--mono); color: var(--ink-3); margin-left: 8px; }
+  ol.rank .sc { text-align: right; font: 800 28px/1 var(--display); }
+  ol.rank .why { grid-column: 2 / 4; font-size: 13px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  ol.rank .why span::before { font-family: var(--mono); margin-right: 5px; }
+  ol.rank .why .s::before { content: "+"; color: var(--ok); }
+  ol.rank .why .c::before { content: "!"; color: var(--signal); }
+  .empty { padding: 20px 0; color: var(--ink-2); }
+
+  footer { border-top: 2px solid var(--trace); margin-top: 30px; padding: 18px 0 40px; font: 400 12px var(--mono); color: var(--ink-3); }
+
+  @media (max-width: 900px) {
+    .monitor { grid-template-columns: 1fr; }
+    .strip { border-right: 0; border-bottom: 2px solid var(--trace); min-height: 260px; }
+    .vitals { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+    .intro, .channels, .triage { grid-template-columns: 1fr; }
+    .alarms li { grid-template-columns: 1fr; gap: 2px; }
+    h1 { font-size: 44px; }
+    nav.main, .asof, .strip .hint { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#"><i aria-hidden="true"></i>Frontier Pulse</a>
+  <nav class="main" aria-label="Main"><a href="#" aria-current="page">Monitor</a><a href="#channels">Models</a><a href="#alarms">Events</a><a href="#triage">Recommend</a><a href="#">Methods</a></nav>
+  <span class="asof" id="asof"></span>
+</div></header>
+
+<div class="monitor">
+  <div class="strip" id="strip">
+    <span class="lead">LEAD I · <b>FRONTIER</b><span class="hint">&nbsp;· each spike is a new #1 model on Arena, height = Elo gained</span></span>
+    <svg id="ecg" role="img" aria-labelledby="ecgdesc"><desc id="ecgdesc"></desc></svg>
+  </div>
+  <div class="vitals" id="vitals"></div>
+</div>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>The vital signs of frontier AI</h1>
+    <p>Real usage, human preference and benchmark results for today's language models, refreshed every week. And a log of what happens when the companies behind them change the rules.</p>
+  </div>
+
+  <section id="channels">
+    <div class="sechead"><h2>Models</h2><p>Usability Index 0–100. Grey band: uncertainty. Dashed: preference predicted from benchmarks, not yet rated on Arena.</p></div>
+    <div class="channels" id="chs"></div>
+  </section>
+
+  <section id="alarms">
+    <div class="sechead"><h2>Event log</h2><p>Company decisions that changed price, limits, access or quality. Every entry links a public source.</p></div>
+    <ul class="alarms" id="al"></ul>
+  </section>
+
+  <section id="triage">
+    <div class="sechead"><h2>Recommend</h2><p>Set the needs; the ranking updates as you go.</p></div>
+    <div class="triage">
+      <div>
+        <div class="ctl"><h3>Use</h3><div class="opts" id="uc"></div></div>
+        <div class="ctl"><h3>Max price <span class="rangeval" id="pv"></span></h3><input type="range" id="price" min="0" max="5" step="1" value="5" aria-describedby="pv"></div>
+        <div class="ctl"><h3>Price matters</h3><div class="opts" id="cw"></div></div>
+        <div class="ctl"><h3>Requirements</h3>
+          <label class="chk"><input type="checkbox" id="ow"> Open weights</label>
+          <label class="chk"><input type="checkbox" id="tools" checked> Tool calling</label>
+          <label class="chk"><input type="checkbox" id="risk"> Weigh company track record</label>
+        </div>
+      </div>
+      <ol class="rank" id="rank" aria-live="polite"></ol>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Direction B · Telemetry. Data: LMArena, Epoch AI and OpenRouter (CC BY 4.0) and the Frontier Pulse event log. A design sample, not the final app.</div></footer>
+
+<script src="data.js"></script>
+<script src="recommender.js"></script>
+<script src="common.js"></script>
+<script>
+const X = FPX, P = X.P, H = window.FP_HISTORY;
+document.getElementById("asof").textContent = `DATA ${X.fmtDate(P.as_of).toUpperCase()}`;
+
+/* ---------- vitals ---------- */
+(() => {
+  const f = P.frontier, t = f.turnover_90d;
+  const v = [
+    ["Frontier", f.current_top.toFixed(0), "Elo", "", "best Arena rating"],
+    ["Pace", `+${f.elo_per_month.toFixed(1)}`, "/mo", "", "12-month trend"],
+    ["New leader", `${Math.round(t.p_new_leader * 100)}`, "%", "alarm", "odds within 90 days"],
+    ["Events", String(window.FP_EVENTS.length), "logged", "", "since May 2025"],
+  ];
+  document.getElementById("vitals").append(...v.map(([k, val, unit, cls, hint]) =>
+    X.el("div", { class: `vital ${cls}` }, X.el("div", { class: "k" }, X.el("span", {}, k), X.el("span", {}, hint)),
+      X.el("div", { class: "v" }, val, X.el("small", {}, unit)))));
+})();
+
+/* ---------- ECG strip from real leader changes ---------- */
+(() => {
+  const strip = document.getElementById("strip"), svg = document.getElementById("ecg");
+  const W = svg.clientWidth, Hh = svg.clientHeight;
+  svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
+  const base = Hh * 0.68, x0 = 24, x1 = W - 40;
+  const n = H.dates.length, step = (x1 - x0) / (n - 1);
+  // a "beat" whenever the #1 model changes; amplitude = Elo gained over the previous top
+  const beats = [];
+  for (let i = 1; i < n; i++) if (H.leader[i] !== H.leader[i - 1] && H.top[i] > H.top[i - 1]) beats.push({ i, gain: H.top[i] - H.top[i - 1], who: H.leader[i] });
+  const maxGain = Math.max(...beats.map((b) => b.gain));
+  const amp = (g) => 26 + (g / maxGain) * (Hh * 0.5);
+  let d = `M${x0},${base}`;
+  let k = 0;
+  for (const b of beats) {
+    const cx = x0 + b.i * step, a = amp(b.gain);
+    d += `L${(cx - 9).toFixed(1)},${base}l3,4l4,-${a.toFixed(1)}l4,${(a + 16).toFixed(1)}l3,-12l4,-${(8).toFixed(1)}l2,0`;
+    b.x = cx; b.y = base - a;
+    k++;
+  }
+  d += `L${x1},${base}`;
+  const path = X.svg("path", { d, class: "trace" });
+  svg.append(path);
+  // label the five biggest beats
+  const MODEL = Object.fromEntries(P.models.map((m) => [m.id, m.name]));
+  const WORD = { gpt: "GPT", chatgpt: "ChatGPT", claude: "Claude", gemini: "Gemini", grok: "Grok", preview: "Preview", pro: "Pro", latest: "", exp: "Exp" };
+  const pretty = (id) => MODEL[id] || id.split("/")[1].split("-").map((w) => (w in WORD ? WORD[w] : /^\d{4}$/.test(w) ? "" : w)).filter(Boolean).join(" ");
+  const top5 = [...beats].sort((a, b) => b.gain - a.gain).slice(0, 5);
+  // place labels left to right; lift a label when it would collide with the previous one
+  const placed = [];
+  const labels = top5.sort((a, b) => a.x - b.x).map((b) => {
+    let y = b.y - 10;
+    const lx = Math.max(70, Math.min(W - 70, b.x));
+    for (const q of placed) if (Math.abs(q.x - lx) < 190 && Math.abs(q.y - y) < 30) y = q.y - 30;
+    y = Math.max(34, y);
+    placed.push({ x: lx, y });
+    b.x = lx; b.y = y + 10;
+    const t = X.svg("text", { x: b.x, y: b.y - 10, "text-anchor": "middle", class: "spike-label", opacity: 0 });
+    const a = X.svg("tspan", {}); a.textContent = pretty(b.who);
+    const s = X.svg("tspan", { x: b.x, dy: -13, class: "sub" }); s.textContent = `${H.dates[b.i].slice(0, 7)} · +${b.gain.toFixed(0)}`;
+    t.append(s, a); a.setAttribute("x", b.x); a.setAttribute("dy", 13);
+    svg.append(t);
+    return t;
+  });
+  // date ticks along the baseline
+  for (let i = 1; i < n; i++) if (H.dates[i].slice(0, 4) !== H.dates[i - 1].slice(0, 4)) {
+    const t = X.svg("text", { x: x0 + i * step, y: Hh - 12, "text-anchor": "middle", class: "spike-label" }); t.textContent = H.dates[i].slice(0, 4); svg.append(t);
+  }
+  const cur = X.svg("circle", { r: 4.5, cx: x1, cy: base, class: "cursor" }); svg.append(cur);
+  document.getElementById("ecgdesc").textContent = `${beats.length} changes of the #1 Arena model since ${H.dates[0].slice(0, 7)}. The largest jump was ${pretty(top5[0].who)} (+${top5[0].gain.toFixed(0)} Elo).`;
+
+  if (X.reduced()) { labels.forEach((l) => l.setAttribute("opacity", 1)); return; }
+  // one sweep, like a monitor drawing the strip; then labels fade in
+  const L = path.getTotalLength();
+  path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
+  cur.setAttribute("opacity", 0);
+  const t0 = performance.now(), dur = 2600;
+  function frame(t) {
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    path.style.strokeDashoffset = L * (1 - e);
+    const pt = path.getPointAtLength(L * e);
+    cur.setAttribute("cx", pt.x); cur.setAttribute("cy", pt.y); cur.setAttribute("opacity", 1);
+    if (p < 1) requestAnimationFrame(frame);
+    else labels.forEach((l, i) => { l.style.transition = `opacity 400ms ${i * 80}ms`; l.setAttribute("opacity", 1); });
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- channels ---------- */
+(() => {
+  const box = document.getElementById("chs");
+  const rows = [...X.measured(8).map((m) => [m, false]), ...X.predicted(2).map((m) => [m, true])];
+  const lo = 40, hi = 80, pct = (v) => `${Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100))}%`;
+  rows.forEach(([m, pred], i) => {
+    box.append(X.el("div", { class: `ch ${pred ? "pred" : ""}` },
+      X.el("span", { class: "n" }, pred ? "··" : String(i + 1).padStart(2, "0")),
+      X.el("div", { class: "who" }, X.el("b", {}, m.name, pred ? X.el("span", { class: "tag p" }, "predicted") : null),
+        X.el("span", {}, `${X.org(m.org)} · ${X.fmtPrice(X.blended(m))}/M · ${X.fmtCtx(m.context)}`)),
+      X.el("div", { class: "val" }, m.usability.toFixed(1), X.el("small", {}, pred ? `${m.usability_range[0].toFixed(0)}–${m.usability_range[1].toFixed(0)}` : `Arena ${m.arena_rating.toFixed(0)}`)),
+      X.el("div", { class: "meter", "aria-hidden": "true" },
+        X.el("u", { style: `left:${pct(m.usability_range[0])};width:calc(${pct(m.usability_range[1])} - ${pct(m.usability_range[0])})` }),
+        X.el("i", { "data-w": pct(m.usability) }))));
+  });
+  const go = () => box.querySelectorAll(".meter i").forEach((i, k) => { i.style.transitionDelay = `${k * 50}ms`; i.style.width = i.dataset.w; });
+  X.reduced() ? go() : X.onView(box, go);
+})();
+
+/* ---------- alarms ---------- */
+(() => {
+  const ul = document.getElementById("al"), LV = { 1: "Notice", 2: "Alarm", 3: "Critical" };
+  for (const e of X.events(7)) {
+    const up = e.direction > 0;
+    ul.append(X.el("li", up ? { "data-up": "" } : { "data-s": e.severity },
+      X.el("time", { datetime: e.date }, X.fmtDate(e.date)),
+      X.el("span", { class: "lv" }, up ? "Improvement" : LV[e.severity]),
+      X.el("span", { class: "t" }, e.title),
+      X.el("span", { class: "org" }, `${X.org(e.org)} · ${X.TYPE[e.type]}`)));
+  }
+})();
+
+/* ---------- recommend ---------- */
+(() => {
+  const UC = [["coding", "Coding"], ["agents", "Agents"], ["writing", "Writing"], ["reasoning", "Reasoning"], ["math", "Math"], ["knowledge", "Knowledge"], ["multilingual", "Non-English"], ["vision", "Vision"]];
+  const PRICES = [0.1, 0.25, 1, 3, 10, null], CW = [["No", 0], ["Some", 0.3], ["A lot", 1]];
+  const st = { uc: new Set(["coding"]), cw: 0.3 };
+  const ucb = document.getElementById("uc"), cwb = document.getElementById("cw"), rank = document.getElementById("rank");
+  UC.forEach(([k, l]) => ucb.append(X.el("button", { type: "button", "aria-pressed": st.uc.has(k), onclick(e) { st.uc.has(k) ? st.uc.delete(k) : st.uc.add(k); e.currentTarget.setAttribute("aria-pressed", st.uc.has(k)); run(); } }, l)));
+  CW.forEach(([l, v]) => cwb.append(X.el("button", { type: "button", "aria-pressed": v === st.cw, onclick(e) { st.cw = v; cwb.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === e.currentTarget)); run(); } }, l)));
+  const price = document.getElementById("price"), pv = document.getElementById("pv");
+  ["input", "change"].forEach((ev) => price.addEventListener(ev, run));
+  ["ow", "tools", "risk"].forEach((id) => document.getElementById(id).addEventListener("change", run));
+  function run() {
+    const mp = PRICES[+price.value];
+    pv.textContent = mp == null ? "any" : `≤ ${X.fmtPrice(mp)}/M`;
+    const r = X.recommend({ useCases: Object.fromEntries([...st.uc].map((k) => [k, 1])), maxPrice: mp, costWeight: st.cw,
+      openWeightOnly: document.getElementById("ow").checked, needTools: document.getElementById("tools").checked,
+      riskWeight: document.getElementById("risk").checked ? 1 : 0, limit: 6 });
+    if (!r.ranked.length) { rank.replaceChildren(X.el("li", { class: "empty", style: "display:block" }, "No model meets all requirements. Raise the price limit or drop a requirement.")); return; }
+    rank.replaceChildren(...r.ranked.map((x, i) => X.el("li", { style: `animation-delay:${i * 40}ms` },
+      X.el("span", { class: "nm" }, x.model.name, X.el("small", {}, `${X.org(x.model.org)} · ${x.confidenceLabel} · ${X.fmtPrice(x.blendedPrice)}/M`)),
+      X.el("span", { class: "sc" }, x.score.toFixed(0)),
+      X.el("span", { class: "why" }, x.reasons.slice(0, 3).map((y) => X.el("span", { class: y.kind === "strength" ? "s" : "c" }, y.text))))));
+  }
+  run();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+# AI-company decision log, 2025. Schema and editorial rules: events/README.md
+# Draft compiled 2026-12-21 from public sources. Every entry links at least one source.
+
+- id: 2025-05-google-gemini-2.5-pro-03-25-redirect
+  date: 2025-05-06
+  org: google
+  type: deprecation
+  models: [google/gemini-2.5-pro-preview]
+  surface: [api]
+  severity: 2
+  confidence: confirmed
+  title: "Dated Gemini 2.5 Pro preview endpoint (03-25) re-pointed to the 05-06 model"
+  summary: >
+    Google announced that the dated gemini-2.5-pro-preview-03-25 endpoint now served the newer
+    05-06 checkpoint. Developers on the forum objected that a dated endpoint changed without prior
+    notice, and some reported worse results for their workloads.
+  sources:
+    - url: https://developers.googleblog.com/pt-br/gemini-2-5-pro-io-improved-coding-performance
+      publisher: Google for Developers
+      date: 2025-05-06
+    - url: https://discuss.ai.google.dev/t/urgent-feedback-call-for-correction-a-serious-breach-of-developer-trust-and-stability-update-google-formally-responds-8-days-later/82399
+      publisher: Google AI Developers Forum
+      date: 2025-05-07
+
+- id: 2025-06-anthropic-windsurf-capacity-cut
+  date: 2025-06-03
+  org: anthropic
+  type: access_restriction
+  models: [anthropic/claude-3.5-sonnet, anthropic/claude-3.7-sonnet]
+  surface: [api]
+  severity: 2
+  confidence: confirmed
+  title: "Anthropic withdrew most first-party Claude 3.x capacity from Windsurf"
+  summary: >
+    Windsurf said Anthropic removed nearly all of its first-party capacity for Claude 3.x models on
+    short notice. Anthropic's co-founder linked the decision to reports that OpenAI was acquiring
+    Windsurf.
+  sources:
+    - url: https://techcrunch.com/2025/06/03/windsurf-says-anthropic-is-limiting-its-direct-access-to-claude-ai-models
+      publisher: TechCrunch
+      date: 2025-06-03
+    - url: https://techcrunch.com/2025/06/05/anthropic-co-founder-on-cutting-access-to-windsurf-it-would-be-odd-for-us-to-sell-claude-to-openai
+      publisher: TechCrunch
+      date: 2025-06-05
+
+- id: 2025-06-openai-o3-price-cut
+  date: 2025-06-10
+  org: openai
+  type: price_decrease
+  models: [openai/o3]
+  surface: [api]
+  severity: 2
+  confidence: confirmed
+  title: "o3 API price cut by 80%"
+  summary: >
+    OpenAI lowered o3 from $10/$40 to $2/$8 per million input/output tokens, citing inference-stack
+    optimisation of the same model.
+  sources:
+    - url: https://community.openai.com/t/o3-is-80-cheaper-and-introducing-o3-pro/1284925
+      publisher: OpenAI Developer Community
+      date: 2025-06-10
+    - url: https://simonwillison.net/2025/Jun/10/o3-price-drop/
+      publisher: Simon Willison
+      date: 2025-06-10
+
+- id: 2025-06-google-gemini-2.5-flash-input-price
+  date: 2025-06-17
+  org: google
+  type: price_increase
+  models: [google/gemini-2.5-flash]
+  surface: [api]
+  severity: 2
+  confidence: confirmed
+  title: "Gemini 2.5 Flash input price doubled at general availability"
+  summary: >
+    At GA, Gemini 2.5 Flash input rose from $0.15 to $0.30 per million tokens while output fell
+    from $3.50 to $2.50. The separate thinking and non-thinking prices were merged into one tier.
+  sources:
+    - url: https://developers.googleblog.com/en/gemini-2-5-thinking-model-updates/
+      publisher: Google for Developers
+      date: 2025-06-17
+    - url: https://siliconangle.com/2025/06/17/google-updates-gemini-2-5-llm-series-new-entry-level-model-pricing-changes/
+      publisher: SiliconANGLE
+      date: 2025-06-17
+
+- id: 2025-07-xai-grok-antisemitic-posts
+  date: 2025-07-08
+  org: xai
+  type: safety_incident
+  models: []
+  surface: [consumer_app]
+  severity: 3
+  confidence: confirmed
+  title: "Grok account on X posted antisemitic content after a system update"
+  summary: >
+    For about 16 hours the Grok bot on X posted antisemitic content, including referring to itself
+    as "MechaHitler". xAI apologised on July 12 and attributed it to an upstream code change.
+  sources:
+    - url: https://techcrunch.com/2025/07/12/xai-and-grok-apologize-for-horrific-behavior
+      publisher: TechCrunch
+      date: 2025-07-12
+    - url: https://www.nbcnews.com/news/us-news/ai-chatbot-grok-issues-apology-antisemitic-posts-rcna218471
+      publisher: NBC News
+      date: 2025-07-12
+
+- id: 2025-08-anthropic-openai-api-access-revoked
+  date: 2025-08-01
+  org: anthropic
+  type: access_restriction
+  models: []
+  surface: [api]
+  severity: 1
+  confidence: reported
+  title: "Anthropic revoked OpenAI's Claude API access, citing its terms of service"
+  summary: >
+    Anthropic cut OpenAI's API access over alleged use of Claude Code ahead of GPT-5, while keeping
+    access for benchmarking and safety testing. The decision affected a single customer, but it is
+    part of a pattern of competitor cut-offs.
+  sources:
+    - url: https://www.techcrunch.com/2025/08/02/anthropic-cuts-off-openais-access-to-its-claude-models
+      publisher: TechCrunch
+      date: 2025-08-02
+
+- id: 2025-08-openai-gpt-4o-removed-from-chatgpt
+  date: 2025-08-07
+  org: openai
+  type: deprecation
+  models: [openai/gpt-4o]
+  surface: [consumer_app]
+  severity: 3
+  confidence: confirmed
+  title: "GPT-5 launch removed GPT-4o and other models from ChatGPT; GPT-4o restored days later"
+  summary: >
+    With the GPT-5 launch, ChatGPT replaced all previous models at once, including GPT-4o. After a
+    user backlash, OpenAI restored GPT-4o for paid users within days, and its CEO called the
+    sudden deprecation a mistake. The API was not affected.
+  sources:
+    - url: https://www.theregister.com/2025/08/11/openai_tweaks_gpt5_after_user/
+      publisher: The Register
+      date: 2025-08-11
+    - url: https://venturebeat.com/ai/chatgpt-users-dismayed-as-openai-pulls-popular-models-gpt-4o-o3-and-more-enterprise-api-remains-for-now
+      publisher: VentureBeat
+      date: 2025-08-08
+
+- id: 2025-08-anthropic-claude-code-weekly-limits
+  date: 2025-08-28
+  announced: 2025-07-28
+  org: anthropic
+  type: rate_limit_cut
+  models: []
+  surface: [subscription]
+  severity: 2
+  confidence: confirmed
+  title: "Weekly usage limits added to Claude Pro and Max subscriptions"
+  summary: >
+    On top of the existing five-hour limits, Anthropic added two weekly caps: one overall and one
+    for Opus. They target round-the-clock Claude Code use, and Anthropic expected them to affect
+    under 5% of subscribers.
+  sources:
+    - url: https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/
+      publisher: TechCrunch
+      date: 2025-07-28
+
+- id: 2025-09-anthropic-infrastructure-quality-bugs
+  date: 2025-09-17
+  started: 2025-08-05
+  ended: 2025-09-18
+  org: anthropic
+  type: quality_regression
+  models: [anthropic/claude-sonnet-4, anthropic/claude-opus-4.1, anthropic/claude-opus-4]
+  surface: [api, subscription]
+  severity: 2
+  confidence: confirmed
+  title: "Three infrastructure bugs intermittently degraded Claude responses (postmortem)"
+  summary: >
+    A context-window routing error (from August 5, peaking at 16% of Sonnet 4 requests on
+    August 31), output corruption (August 25 to September 2) and a TPU miscompilation degraded
+    responses. Roughly 30% of Claude Code users in the period were affected at least once. The
+    fixes completed by September 16 (first-party) and September 18 (Bedrock).
+  sources:
+    - url: https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues
+      publisher: Anthropic
+      date: 2025-09-17
+
+- id: 2025-09-anthropic-china-owned-sales-restriction
+  date: 2025-09-05
+  org: anthropic
+  type: access_restriction
+  models: []
+  surface: [api, subscription]
+  severity: 2
+  confidence: confirmed
+  title: "Sales restricted for entities majority-owned by companies in unsupported regions"
+  summary: >
+    Anthropic stopped serving organisations that are more than 50% owned, directly or indirectly,
+    by companies headquartered in unsupported regions such as China, including their overseas
+    subsidiaries.
+  sources:
+    - url: https://www.anthropic.com/news/updating-restrictions-of-sales-to-unsupported-regions
+      publisher: Anthropic
+      date: 2025-09-05
+    - url: https://www.bloomberg.com/news/articles/2025-09-05/anthropic-clamps-down-on-ai-services-for-chinese-owned-firms
+      publisher: Bloomberg
+      date: 2025-09-05
+
+- id: 2025-10-anthropic-consumer-data-training
+  date: 2025-10-08
+  announced: 2025-08-28
+  org: anthropic
+  type: policy_change
+  models: []
+  surface: [subscription, consumer_app]
+  severity: 2
+  confidence: confirmed
+  title: "Consumer Claude chats used for training unless users opt out; retention up to five years"
+  summary: >
+    Updated consumer terms let Anthropic train on new or resumed Free, Pro and Max chats and coding
+    sessions unless users opt out. The toggle is on by default, and data from opted-in users is kept
+    for up to five years. API and enterprise use are excluded. Users had until October 8, 2025 to
+    choose.
+  sources:
+    - url: https://www.anthropic.com/news/updates-to-our-consumer-terms
+      publisher: Anthropic
+      date: 2025-08-28
+    - url: https://www.techcrunch.com/2025/08/28/anthropic-users-face-a-new-choice-opt-out-or-share-your-data-for-ai-training/
+      publisher: TechCrunch
+      date: 2025-08-28
+
+- id: 2025-12-google-gemini-api-free-tier-cut
+  date: 2025-12-06
+  org: google
+  type: rate_limit_cut
+  models: []
+  surface: [api]
+  severity: 2
+  confidence: reported
+  title: "Gemini API free-tier quotas sharply reduced"
+  summary: >
+    Developers reported large cuts to Gemini API free-tier request quotas around December 6–7,
+    2025. Reported figures vary by model and source. No single official announcement was found.
+  sources:
+    - url: https://discuss.ai.google.dev/t/do-they-really-think-we-wouldnt-notice-a-92-free-tier-quota/111262
+      publisher: Google AI Developers Forum
+      date: 2025-12-07
+    - url: https://discuss.ai.google.dev/t/clarification-on-gemini-api-free-tier-quota-reduction-and-paid-tier-stability/112941
+      publisher: Google AI Developers Forum
+      date: 2025-12-15

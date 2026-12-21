@@ -1,0 +1,15 @@
+# Hand-curated model aliases: links the automatic resolver cannot make safely.
+#
+# aliases:  canonical_id → spellings from a source that mean that model.
+#           Sources: openrouter, openrouter_usage, lmarena, epoch, epoch_eci, epoch_db
+# ignore:   spellings that are not models (or not language models) and should be dropped.
+#
+# Each entry needs a short reason. Candidates are listed under "Fuzzy suggestions" in
+# docs/DATA_QUALITY.md. Review them by hand, never bulk-accept.
+
+aliases:
+  mistral/mistral-large-2512:          # Mistral Large 3 shipped as mistral-large-2512 (Dec 2025)
+    - {source: lmarena, name: mistral-large-3}
+    - {source: lmarena, name: Mistral Large 3}
+
+ignore: []

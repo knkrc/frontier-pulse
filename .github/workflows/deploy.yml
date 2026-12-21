@@ -1,0 +1,60 @@
+# Build the static site and publish it to GitHub Pages.
+# Runs when the app or its data changes on main, by hand, or after the weekly refresh.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "data/exports/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to build (the refresh job passes the commit it just made)
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/configure-pages@v6
+      - name: Build
+        working-directory: web
+        run: |
+          # project pages are served from /<repo-name>/; a <user>.github.io repo is served from /
+          name="${GITHUB_REPOSITORY#*/}"
+          case "$name" in *.github.io) export BASE_PATH="" ;; *) export BASE_PATH="/$name" ;; esac
+          npm ci
+          npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

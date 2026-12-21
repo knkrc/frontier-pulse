@@ -1,0 +1,73 @@
+name: Event report
+description: An AI-company decision that should be in the event log (price change, limit cut, retirement, regression, outage, policy change…)
+title: "[event] "
+labels: [event-log]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Every entry needs a public source. Facts only: what happened, when, to whom.
+        The schema is in events/README.md in this repository.
+  - type: input
+    id: company
+    attributes:
+      label: Company
+      placeholder: e.g. Anthropic
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - Price increase
+        - Price decrease
+        - Usage-limit cut
+        - Usage-limit increase
+        - Model retirement (deprecation)
+        - Quality regression
+        - Outage
+        - Policy change
+        - Access restriction
+        - Safety incident
+        - Corporate controversy
+        - Open-weights release
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date it took effect
+      description: YYYY-MM-DD. If it was announced earlier, add that date below.
+      placeholder: "2026-12-01"
+    validations:
+      required: true
+  - type: input
+    id: models
+    attributes:
+      label: Models affected
+      description: Leave empty if it affects the whole company or product.
+      placeholder: e.g. claude-opus-5.5, claude-sonnet-5
+  - type: checkboxes
+    id: surface
+    attributes:
+      label: Where it applies
+      options:
+        - label: API
+        - label: Subscription (Pro, Max, Plus…)
+        - label: Consumer app
+        - label: Open weights
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Two or three factual sentences. Include numbers (old and new price, limit, dates).
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: One link per line. The company's own announcement is best; reputable press is fine.
+    validations:
+      required: true
