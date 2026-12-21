@@ -23,7 +23,7 @@ jobs:
       sha: ${{ steps.commit.outputs.sha }}
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2   # this action publishes no major-version tag
         with:
           python-version: "3.13"
           enable-cache: true
