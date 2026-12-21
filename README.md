@@ -6,15 +6,22 @@
 
 Which model should you actually use today, and how is that likely to change?
 
+**[Open the live site → knkrc.github.io/frontier-pulse](https://knkrc.github.io/frontier-pulse/)**
+
 [![CI](https://github.com/knkrc/frontier-pulse/actions/workflows/ci.yml/badge.svg)](https://github.com/knkrc/frontier-pulse/actions/workflows/ci.yml)
 [![Weekly refresh](https://github.com/knkrc/frontier-pulse/actions/workflows/refresh.yml/badge.svg)](https://github.com/knkrc/frontier-pulse/actions/workflows/refresh.yml)
-![status](https://img.shields.io/badge/status-early%20development-orange)
+![status](https://img.shields.io/badge/status-beta-blue)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![cost](https://img.shields.io/badge/running%20cost-%240-brightgreen)
 
+<img src="docs/img/recommend.gif" alt="The recommender: picking writing and non-English, then open weights only, re-ranks today's models with reasons for each pick" width="900">
+
 </div>
 
-> 🚧 **Work in progress.** Phase 8 of 9 is done: data pipeline, event log, five backtested prediction models, the recommendation engine, the web app, and weekly automation. Next: polish and public launch. See the [roadmap](docs/ROADMAP.md) and the [model card](docs/MODEL_CARD.md).
+> **Beta.** Everything runs and refreshes weekly. Until OpenRouter usage data is connected, the
+> Usability Index uses human preference only and is marked *provisional*; the adoption and
+> event-impact models train once it is. Details: [model card](docs/MODEL_CARD.md),
+> [roadmap](docs/ROADMAP.md).
 
 ## What it does
 
@@ -119,6 +126,11 @@ A static [SvelteKit](https://svelte.dev/docs/kit) site in [`web/`](web/). Every 
 and the recommender and simulator run in the browser, so it needs no server and hosts free on
 GitHub Pages.
 
+| | |
+|---|---|
+| ![Outlook: odds of who leads in 90 days, and the best Arena rating per lab](docs/img/outlook.png) | ![Model page: Usability Index, rating history with a 90-day forecast cone, and use-case strengths](docs/img/model.png) |
+| ![Recommender: needs and limits on the left, three picks with reasons on the right](docs/img/recommend.png) | ![Simulator: what changes if a company raised prices today](docs/img/simulator.png) |
+
 | Page | What it shows |
 |------|---------------|
 | **Outlook** | Who is likely to hold #1 on Arena in 90 days, the best rating per lab with the frontier's pace, current conditions and recent advisories |
@@ -178,7 +190,7 @@ offline in seconds.
 | 6. Design direction | ✅ Forecast Office ([samples](design/README.md)) |
 | 7. Web application | ✅ |
 | 8. Automation & release | ✅ |
-| 9. Polish & launch | ⏳ |
+| 9. Polish & launch | ✅ [live](https://knkrc.github.io/frontier-pulse/) |
 
 ## License
 

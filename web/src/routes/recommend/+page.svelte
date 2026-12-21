@@ -51,6 +51,8 @@
 <svelte:head>
   <title>Recommend · Frontier Pulse</title>
   <meta name="description" content="Tell Frontier Pulse what you need a language model for. It ranks today's models, explains why, and shows the price–quality frontier." />
+  <meta property="og:title" content="Recommend · Frontier Pulse" />
+  <meta property="og:description" content="Tell Frontier Pulse what you need a language model for. It ranks today's models, explains why, and shows the price–quality frontier." />
 </svelte:head>
 
 <div class="pagehead">
@@ -68,7 +70,7 @@
     </fieldset>
     <fieldset>
       <legend>Max price per million tokens: <b class="val">{maxPrice == null ? "any" : `≤ ${fmtPrice(maxPrice)}`}</b></legend>
-      <input type="range" min="0" max={PRICES.length - 1} step="1" bind:value={priceIdx} aria-valuetext={maxPrice == null ? "any price" : `up to ${fmtPrice(maxPrice)}`} />
+      <input type="range" aria-label="Max price per million tokens" min="0" max={PRICES.length - 1} step="1" bind:value={priceIdx} aria-valuetext={maxPrice == null ? "any price" : `up to ${fmtPrice(maxPrice)}`} />
       <div class="ticks" aria-hidden="true">{#each PRICES as p, i (i)}<span>{p == null ? "any" : fmtPrice(p)}</span>{/each}</div>
     </fieldset>
     <fieldset>
@@ -112,6 +114,7 @@
   </form>
 
   <div class="results">
+    <h2 class="sr-only">Top picks</h2>
     <div class="picks" aria-live="polite">
       {#key res}
         <div class="pk" style="--i:0"><PickCard kind="Best match" r={res.picks.best} /></div>

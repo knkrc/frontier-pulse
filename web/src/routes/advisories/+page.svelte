@@ -28,6 +28,8 @@
 <svelte:head>
   <title>Advisories · Frontier Pulse</title>
   <meta name="description" content="A sourced log of AI company decisions that changed price, limits, access or quality, and each company's track record." />
+  <meta property="og:title" content="Advisories · Frontier Pulse" />
+  <meta property="og:description" content="A sourced log of AI company decisions that changed price, limits, access or quality, and each company's track record." />
 </svelte:head>
 
 <div class="pagehead">

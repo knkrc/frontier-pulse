@@ -4,7 +4,7 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "resolveJsonModule": true,
-    "types": ["$app/types", "node"]
+    "types": ["$app/types", "vite/client", "node"]
   },
   "include": ["src", "tests", "*"],
   "exclude": ["src/service-worker"]

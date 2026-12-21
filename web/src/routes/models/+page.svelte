@@ -69,6 +69,8 @@
 <svelte:head>
   <title>Models · Frontier Pulse</title>
   <meta name="description" content="Every current language model on Frontier Pulse, ranked by Usability Index, Arena rating, price, context or use case." />
+  <meta property="og:title" content="Models · Frontier Pulse" />
+  <meta property="og:description" content="Every current language model on Frontier Pulse, ranked by Usability Index, Arena rating, price, context or use case." />
 </svelte:head>
 
 <div class="pagehead">

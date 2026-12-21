@@ -70,6 +70,8 @@ export const HISTORY = historyJson as unknown as History;
 
 export const AS_OF = P.as_of;
 export const REPO_URL = "https://github.com/knkrc/frontier-pulse";
+/** Public address of the site, for share previews and canonical links (no trailing slash). */
+export const SITE_URL = "https://knkrc.github.io/frontier-pulse";
 
 const BY_ID = new Map(P.models.map((m) => [m.id, m]));
 export const modelById = (id: string): AppModel | undefined => BY_ID.get(id);

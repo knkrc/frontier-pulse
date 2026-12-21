@@ -29,6 +29,8 @@
 <svelte:head>
   <title>Frontier Pulse · Usability forecasts for frontier AI models</title>
   <meta name="description" content="Which frontier language model is most usable today, who is likely to lead next, and how company decisions change that. Public data, updated weekly." />
+  <meta property="og:title" content="Frontier Pulse · Usability forecasts for frontier AI models" />
+  <meta property="og:description" content="Which frontier language model is most usable today, who is likely to lead next, and how company decisions change that. Public data, updated weekly." />
 </svelte:head>
 
 <div class="hero">

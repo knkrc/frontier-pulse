@@ -8,7 +8,9 @@ const dst = (f) => fileURLToPath(new URL(`../src/lib/data/${f}`, import.meta.url
 mkdirSync(fileURLToPath(new URL("../src/lib/data/", import.meta.url)), { recursive: true });
 
 const read = (f) => JSON.parse(readFileSync(src(f), "utf-8"));
-const write = (f, v) => writeFileSync(dst(f), JSON.stringify(v));
+// 5 significant digits is more than any chart or label shows, and trims the bundle by about a third
+const round = (_k, v) => (typeof v === "number" && !Number.isInteger(v) ? Number(v.toPrecision(5)) : v);
+const write = (f, v) => writeFileSync(dst(f), JSON.stringify(v, round));
 
 write("predictions.json", read("predictions.json"));
 write("events.json", read("events.json"));

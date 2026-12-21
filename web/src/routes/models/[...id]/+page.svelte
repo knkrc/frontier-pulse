@@ -40,6 +40,8 @@
 <svelte:head>
   <title>{m.name} · Frontier Pulse</title>
   <meta name="description" content="{m.name} by {orgName(m.org)}: Usability Index {m.usability.toFixed(1)}, Arena rating, 90-day forecast, use-case strengths and company events." />
+  <meta property="og:title" content="{m.name} · Frontier Pulse" />
+  <meta property="og:description" content="{m.name} by {orgName(m.org)}: Usability Index {m.usability.toFixed(1)}, Arena rating, 90-day forecast, use-case strengths and company events." />
 </svelte:head>
 
 <nav class="crumbs" aria-label="Breadcrumb"><a href={resolve("/models")}>Models</a> / {orgName(m.org)}</nav>
@@ -58,7 +60,11 @@
   <div class="ui-big">
     <span class="label">Usability Index</span>
     <b>{m.usability.toFixed(1)}</b>
-    <span class="muted small">90% range {m.usability_range[0].toFixed(1)}–{m.usability_range[1].toFixed(1)}</span>
+    {#if m.usability_range[1] - m.usability_range[0] >= 0.05}
+      <span class="muted small">90% range {m.usability_range[0].toFixed(1)}–{m.usability_range[1].toFixed(1)}</span>
+    {:else}
+      <span class="muted small">measured directly, no imputation error</span>
+    {/if}
   </div>
 </header>
 

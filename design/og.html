@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:AD;src:url("../web/src/lib/fonts/archivo-display.woff2");font-weight:600 800;font-stretch:110% 125%}
+@font-face{font-family:PS;src:url("../web/node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2");font-weight:100 900}
+@font-face{font-family:MM;src:url("../web/node_modules/@fontsource-variable/martian-mono/files/martian-mono-latin-wght-normal.woff2");font-weight:100 800}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;background:#f3f6f8;color:#15212c;font-family:PS;position:relative;overflow:hidden}
+.front{position:absolute;left:0;right:0;top:0;height:22px;
+ background:linear-gradient(#2457a6,#2457a6) 0 100%/50% 4px no-repeat,linear-gradient(#c8442f,#c8442f) 100% 100%/50% 4px no-repeat}
+.front::before,.front::after{content:"";position:absolute;bottom:4px;height:16px;width:50%}
+.front::before{left:0;background:conic-gradient(from 150deg at 50% 0,#2457a6 0 60deg,transparent 60deg) 0 0/38px 16px repeat-x}
+.front::after{right:0;background:radial-gradient(circle at 50% 100%,#c8442f 0 9px,transparent 9.5px) 0 0/38px 16px repeat-x}
+svg.iso{position:absolute;right:-190px;top:30px}
+.wrap{position:absolute;left:80px;top:74px;width:740px}
+.mark{display:flex;align-items:center;gap:14px;font:800 30px/1 AD;font-stretch:125%}
+.eyebrow{font:500 17px/1 MM;letter-spacing:.08em;text-transform:uppercase;color:#627080;margin:46px 0 18px}
+h1{font:760 68px/1.02 AD;font-stretch:118%;letter-spacing:-.02em}
+p{font:400 25px/1.42 PS;color:#4f5f6d;margin-top:26px;width:680px}
+.foot{position:absolute;left:80px;bottom:44px;font:500 19px/1 MM;color:#2457a6;letter-spacing:.02em}
+.legend{position:absolute;right:80px;bottom:44px;display:flex;gap:28px;font:500 16px/1 MM;color:#627080;letter-spacing:.06em;text-transform:uppercase}
+.legend span{display:flex;align-items:center;gap:10px}
+.tri{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:14px solid #2457a6}
+.semi{width:18px;height:9px;border-radius:18px 18px 0 0;background:#c8442f;margin-top:5px}
+</style></head><body>
+<div class="front"></div>
+<svg class="iso" width="560" height="560" viewBox="-280 -280 560 560" fill="none" stroke="#d5dde3" stroke-width="2.5">
+ <ellipse rx="60" ry="44" transform="rotate(-18)"/><ellipse rx="120" ry="90" transform="rotate(-14)"/>
+ <ellipse rx="185" ry="140" transform="rotate(-10)"/><ellipse rx="255" ry="195" transform="rotate(-6)"/>
+ <text x="-14" y="16" fill="#2457a6" stroke="none" style="font:800 46px AD;font-stretch:125%">H</text>
+</svg>
+<div class="wrap">
+ <div class="mark"><svg width="40" height="40" viewBox="0 0 22 22"><path d="M1 15h6l3-9 3 12 2-6h6" fill="none" stroke="#2457a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Frontier Pulse</div>
+ <div class="eyebrow">Forecast for frontier AI models</div>
+ <h1>Which model is usable today, and who leads next?</h1>
+ <p>Usability index, 90-day outlook, recommender and a what&#8209;if simulator. Public data, refreshed weekly.</p>
+</div>
+<div class="foot">knkrc.github.io/frontier-pulse</div>
+<div class="legend"><span><i class="tri"></i>observed</span><span><i class="semi"></i>forecast</span></div>
+</body></html>

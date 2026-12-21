@@ -98,10 +98,22 @@ Code in [`models/`](../models/), trained by `python -m pipeline train`. Results 
 - `OPENROUTER_API_KEY` is read from a repository secret; the pipeline still runs without it.
 - `CONTRIBUTING.md`, issue forms for event reports and data corrections, a pull-request checklist,
   and Dependabot for action versions.
-- Later, optional: a Tauri desktop build that wraps the same static site.
 
-## ⏳ Phase 9 — Polish & launch
-- Tests, accessibility and performance passes, final README, screenshots and GIFs, repo made public.
+## ✅ Phase 9 — Polish & launch
+- Public repo and live site: https://knkrc.github.io/frontier-pulse/
+- Lighthouse pass: accessibility issues fixed (labels on the price slider and simulator selects,
+  heading order). Performance: stylesheets inlined, the two above-the-fold fonts preloaded, the
+  display face cut to the weights and widths in use (90 → 42 KB), exported numbers rounded to five
+  significant digits (predictions bundle −32%).
+- Styled error page, Open Graph / Twitter share image (`web/static/og.png`, source `design/og.html`),
+  canonical links.
+- README with live link, GIF and screenshots (`docs/img/`).
+
+## Later
+- Connect `OPENROUTER_API_KEY` so the adoption and event-impact models train and the Usability Index
+  stops being provisional.
+- Broaden the event log beyond the largest labs (it is currently biased toward them).
+- Optional Tauri desktop build wrapping the same static site.
 
 ## Architecture
 

@@ -57,6 +57,8 @@
 <svelte:head>
   <title>Simulator · Frontier Pulse</title>
   <meta name="description" content="What happens if an AI company raises prices, cuts limits or retires a model? Simulate the effect on provider risk, recommendations and usage." />
+  <meta property="og:title" content="Simulator · Frontier Pulse" />
+  <meta property="og:description" content="What happens if an AI company raises prices, cuts limits or retires a model? Simulate the effect on provider risk, recommendations and usage." />
 </svelte:head>
 
 <div class="pagehead">
@@ -69,11 +71,11 @@
   <form class="panel" onsubmit={(e) => e.preventDefault()} aria-label="Hypothetical event">
     <fieldset>
       <legend>Company</legend>
-      <select class="input full" bind:value={org}>{#each ORGS as o (o)}<option value={o}>{orgName(o)}</option>{/each}</select>
+      <select class="input full" aria-label="Company" bind:value={org}>{#each ORGS as o (o)}<option value={o}>{orgName(o)}</option>{/each}</select>
     </fieldset>
     <fieldset>
       <legend>Decision</legend>
-      <select class="input full" bind:value={type}>
+      <select class="input full" aria-label="Decision" bind:value={type}>
         <optgroup label="Worse for users">{#each TYPES.filter(([, d]) => d < 0) as [t] (t)}<option value={t}>{typeLabel(t)}</option>{/each}</optgroup>
         <optgroup label="Better for users">{#each TYPES.filter(([, d]) => d > 0) as [t] (t)}<option value={t}>{typeLabel(t)}</option>{/each}</optgroup>
       </select>
@@ -95,7 +97,7 @@
 
   <div class="out">
     <section class="card pad">
-      <div class="h"><span class="label">1 · Provider risk</span><span class="chip m">computed</span></div>
+      <div class="h"><h2 class="label">1 · Provider risk</h2><span class="chip m">computed</span></div>
       {#if direction > 0}
         <p>Positive decisions don't lower provider risk in this model: a price cut doesn't undo a surprise retirement. {orgName(org)}'s risk stays as it is.</p>
       {:else if !surfaces.length}
@@ -108,7 +110,7 @@
             <dt>{surfaceLabel(s)}</dt>
             <dd>
               <span class="meter"><i class="was" style:width={`${before[s] * 100}%`}></i><i class="now" style:width={`${after[s] * 100}%`}></i></span>
-              <b>{before[s].toFixed(2)}{#if d > 0.0005} → {after[s].toFixed(2)}{/if}</b>
+              <b>{before[s].toFixed(2)}{#if d > 0.0005}&nbsp;→&nbsp;{after[s].toFixed(2)}{/if}</b>
             </dd>
           </div>
         {/each}
@@ -118,7 +120,7 @@
     </section>
 
     <section class="card pad">
-      <div class="h"><span class="label">2 · Recommendations for {USE_CASE_LABELS[useCase]?.toLowerCase()}, track record weighed strongly ({surfaceLabel(surface)})</span><span class="chip m">computed</span></div>
+      <div class="h"><h2 class="label">2 · Recommendations for {USE_CASE_LABELS[useCase]?.toLowerCase()}, track record weighed strongly ({surfaceLabel(surface)})</h2><span class="chip m">computed</span></div>
       {#if orgBest}
         <p class="headline">
           {#if orgBest.after > orgBest.before}{orgName(org)}'s best model, {orgBest.name}, would drop from <b>#{orgBest.before}</b> to <b>#{orgBest.after}</b>.
@@ -141,7 +143,7 @@
     </section>
 
     <section class="card pad">
-      <div class="h"><span class="label">3 · Effect on usage share</span><span class="chip {usage.status === 'ok' ? 'm' : 'p'}">{usage.status === "ok" ? "estimated" : "not yet estimable"}</span></div>
+      <div class="h"><h2 class="label">3 · Effect on usage share</h2><span class="chip {usage.status === 'ok' ? 'm' : 'p'}">{usage.status === "ok" ? "estimated" : "not yet estimable"}</span></div>
       {#if usage.status === "ok"}
         <p class="headline">Past {typeLabel(type).toLowerCase()}s moved the company's usage share by <b>{usage.pct! >= 0 ? "+" : ""}{pct(usage.pct!, 1)}</b> on average in weeks 2–4 (90% range {pct(usage.lo90!, 1)} to {pct(usage.hi90!, 1)}, {usage.nEvents} events).</p>
       {:else}

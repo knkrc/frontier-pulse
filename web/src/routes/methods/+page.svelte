@@ -10,6 +10,8 @@
 <svelte:head>
   <title>Methods · Frontier Pulse</title>
   <meta name="description" content="How Frontier Pulse measures usability, forecasts the frontier, recommends models and estimates the effect of company decisions." />
+  <meta property="og:title" content="Methods · Frontier Pulse" />
+  <meta property="og:description" content="How Frontier Pulse measures usability, forecasts the frontier, recommends models and estimates the effect of company decisions." />
 </svelte:head>
 
 <div class="pagehead">

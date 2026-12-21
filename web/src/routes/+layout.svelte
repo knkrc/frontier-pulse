@@ -1,15 +1,20 @@
 <script lang="ts">
-  import "@fontsource-variable/archivo/wdth.css";
   import "@fontsource-variable/public-sans";
   import "@fontsource-variable/martian-mono";
   import "../app.css";
+  // preload the two faces above the fold so headings and body text don't swap late
+  import displayFont from "../lib/fonts/archivo-display.woff2?url";
+  import bodyFont from "@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url";
   import { page } from "$app/state";
   import { resolve } from "$app/paths";
   import FrontLine from "#lib/components/FrontLine.svelte";
-  import { AS_OF, REPO_URL } from "#lib/data.ts";
+  import { AS_OF, REPO_URL, SITE_URL } from "#lib/data.ts";
   import { fmtDate } from "#lib/format.ts";
 
   let { children } = $props();
+
+  // absolute address of this page on the public site (page.url.pathname includes the base path)
+  const canonical = $derived(SITE_URL + page.url.pathname.slice(__BASE_PATH__.length));
 
   const NAV = [
     { href: resolve("/"), label: "Outlook", match: (p: string) => p === resolve("/") },
@@ -21,6 +26,20 @@
   ];
   const path = $derived(page.url.pathname);
 </script>
+
+<svelte:head>
+  <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:site_name" content="Frontier Pulse" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content="{SITE_URL}/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Frontier Pulse: usability forecasts for frontier AI models" />
+  <meta name="twitter:card" content="summary_large_image" />
+</svelte:head>
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">

@@ -2,6 +2,21 @@
    A weather service for AI: overcast paper, isobar ink, a cold front for what we observed and a
    warm front for what we forecast. Series colours were checked with the dataviz palette validator. */
 
+/* Archivo cut down to what the headings use: weight 600–800, width 110–125%, Latin only (42 KB
+   instead of 90 KB). Made from @fontsource-variable/archivo with
+   fonttools varLib.instancer archivo-latin-wdth-normal.woff2 wght=600:800 wdth=110:125
+   SIL Open Font License 1.1: src/lib/fonts/OFL-Archivo.txt */
+@font-face {
+  font-family: "Archivo Display";
+  src: url("./lib/fonts/archivo-display.woff2") format("woff2");
+  font-weight: 600 800;
+  font-stretch: 110% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --bg: #f3f6f8;          /* overcast */
   --surface: #ffffff;
@@ -20,7 +35,7 @@
   --s1: #2563c4;          /* OpenAI  */
   --s2: #e0662a;          /* Google  */
   --s3: #0f9a7a;          /* Anthropic */
-  --display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --display: "Archivo Display", system-ui, sans-serif;
   --body: "Public Sans Variable", "Public Sans", system-ui, sans-serif;
   --mono: "Martian Mono Variable", "Martian Mono", ui-monospace, monospace;
   --ease: cubic-bezier(.2, .7, .2, 1);
