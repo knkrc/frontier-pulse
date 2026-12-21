@@ -1,6 +1,6 @@
 # Model Card
 
-_Generated 2026-12-21 11:18 UTC by `python -m pipeline train` (data as of 2026-12-18). Do not edit by hand._
+_Generated 2026-12-21 12:10 UTC by `python -m pipeline train` (data as of 2026-12-18). Do not edit by hand._
 
 Frontier Pulse trains five models. Each is checked against simple baselines on data it did not see. Where a model needs OpenRouter usage data that is not loaded yet, this card says so instead of reporting numbers.
 

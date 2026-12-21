@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T11:17:24+00:00",
+ "generated_at": "2026-12-21T12:10:14+00:00",
  "events": [
   {
    "id": "2025-05-google-gemini-2.5-pro-03-25-redirect",
@@ -1171,7 +1171,7 @@
    "pct_short": null,
    "pct_long": null,
    "se_short": 8.7046589197,
-   "se_long": 12.4784381746,
+   "se_long": 12.4784381745,
    "z_short": null,
    "z_long": null,
    "p_short": null,
